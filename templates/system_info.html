@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>System Information</h2>
+    
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Model Status</h5>
+            <p><strong>OASIS Model:</strong> 
+                {% if oasis_model_available %}✅ Available{% else %}❌ Not Found{% endif %}
+            </p>
+            <p><strong>Final Model:</strong> 
+                {% if final_model_available %}✅ Available{% else %}❌ Not Found{% endif %}
+            </p>
+            <p><strong>Model Location:</strong> {{ model_location }}</p>
+        </div>
+    </div>
+
+    {% if training_report %}
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Training Report</h5>
+            <p><strong>Total Images:</strong> {{ training_report.dataset_info.total_images }}</p>
+            <p><strong>Accuracy:</strong> {{ "%.2f"|format(training_report.final_metrics.accuracy * 100) }}%</p>
+            <p><strong>Precision:</strong> {{ "%.2f"|format(training_report.final_metrics.precision * 100) }}%</p>
+            <p><strong>Recall:</strong> {{ "%.2f"|format(training_report.final_metrics.recall * 100) }}%</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

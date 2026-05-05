@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Model Performance</h2>
+    
+    {% if performance %}
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Final Metrics</h5>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <h3>{{ "%.1f"|format(performance.final_metrics.accuracy * 100) }}%</h3>
+                        <p>Accuracy</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <h3>{{ "%.1f"|format(performance.final_metrics.precision * 100) }}%</h3>
+                        <p>Precision</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <h3>{{ "%.1f"|format(performance.final_metrics.recall * 100) }}%</h3>
+                        <p>Recall</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center">
+                        <h3>{{ "%.1f"|format(performance.final_metrics.auc * 100) }}%</h3>
+                        <p>AUC</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
